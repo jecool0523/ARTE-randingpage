@@ -1,331 +1,169 @@
-import { useCallback, useEffect, useState, lazy, Suspense } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useLenis } from '@/hooks/useLenis';
+import { useImagePreloader } from '@/hooks/useImagePreloader';
 
-// Critical above-the-fold components (loaded immediately)
-import { LandingSection } from '@/components/LandingSection';
-import { DisclaimerSection } from '@/components/DisclaimerSection';
-import { DynamicBackground } from '@/components/DynamicBackground';
-import { ScrollProgress } from '@/components/ScrollProgress';
 import { BackgroundMusic } from '@/components/BackgroundMusic';
 import { Navigation } from '@/components/Navigation';
-import { SectionWrapper, DIVIDERS } from '@/components/SectionWrapper';
-import { SectionDivider } from '@/components/SectionDivider';
+import { ScrollProgress } from '@/components/ScrollProgress';
+import { DisclaimerSection } from '@/components/DisclaimerSection';
 
-// Lazy-loaded components (below-the-fold)
-const MonologueSection = lazy(() => import('@/components/MonologueSection').then(m => ({ default: m.MonologueSection })));
-const HorizontalGallerySection = lazy(() => import('@/components/HorizontalGallerySection').then(m => ({ default: m.HorizontalGallerySection })));
-const ZoomImageSection = lazy(() => import('@/components/ZoomImageSection').then(m => ({ default: m.ZoomImageSection })));
-const ParallaxTextSection = lazy(() => import('@/components/ParallaxTextSection').then(m => ({ default: m.ParallaxTextSection })));
-const TripleImageSection = lazy(() => import('@/components/TripleImageSection').then(m => ({ default: m.TripleImageSection })));
-const ImageRevealSection = lazy(() => import('@/components/ImageRevealSection').then(m => ({ default: m.ImageRevealSection })));
-const FanStorySection = lazy(() => import('@/components/FanStorySection').then(m => ({ default: m.FanStorySection })));
-const StreamingSection = lazy(() => import('@/components/StreamingSection').then(m => ({ default: m.StreamingSection })));
-const ConcertGallerySection = lazy(() => import('@/components/ConcertGallerySection').then(m => ({ default: m.ConcertGallerySection })));
-const PhotoGallerySection = lazy(() => import('@/components/PhotoGallerySection').then(m => ({ default: m.PhotoGallerySection })));
-const MasonryGallerySection = lazy(() => import('@/components/MasonryGallerySection').then(m => ({ default: m.MasonryGallerySection })));
-const FinalMessageSection = lazy(() => import('@/components/FinalMessageSection').then(m => ({ default: m.FinalMessageSection })));
-const CreditsSection = lazy(() => import('@/components/CreditsSection').then(m => ({ default: m.CreditsSection })));
-import { VideoSection } from '@/components/VideoSection';
+import { Preloader } from '@/components/scenes/Preloader';
+import { LandingGate } from '@/components/scenes/LandingGate';
+import { WaveIntroBlock } from '@/components/scenes/WaveIntroBlock';
+import { HorizontalGalleryScene } from '@/components/scenes/HorizontalGalleryScene';
+import { GrowGridScene } from '@/components/scenes/GrowGridScene';
+import { StickySplitSlideScene } from '@/components/scenes/StickySplitSlideScene';
+import { SlideRowsScene } from '@/components/scenes/SlideRowsScene';
+import { GrowClipScene } from '@/components/scenes/GrowClipScene';
+import { TimelineScene } from '@/components/scenes/TimelineScene';
+import { PinnedImageCaptionScene } from '@/components/scenes/PinnedImageCaptionScene';
+import { HoverColumnsScene } from '@/components/scenes/HoverColumnsScene';
+import { VideoCoverScene } from '@/components/scenes/VideoCoverScene';
+import { FloatingBlurScene } from '@/components/scenes/FloatingBlurScene';
+import { VoiceWaveScene } from '@/components/scenes/VoiceWaveScene';
+import { MonologueBackgroundScene } from '@/components/scenes/MonologueBackgroundScene';
+import { PinnedGridScene } from '@/components/scenes/PinnedGridScene';
+import { MemoryCollageScene } from '@/components/scenes/MemoryCollageScene';
+import { SingFinaleScene } from '@/components/scenes/SingFinaleScene';
+import { EndingScene } from '@/components/scenes/EndingScene';
 
-// Data imports from centralized siteData
 import {
-  galleryImages1,
-  galleryImages2,
-  anotherWorldImages,
-  showdownImages,
-  lockdownImages,
-  festivalImages,
-  fanImages,
-  streamingImages,
-  concertImages1,
-  concertImages2,
-  concertImages3,
-  concertImages4,
-  photoGalleryImages,
-  webtoonImages,
-  trafficLightImages,
-  mashupImages,
-  monologueTexts,
-  parallaxTexts,
-  zoomImageData,
-  horizontalGalleryData,
-  tripleImageData,
-  fanStorySectionData,
-  streamingSectionData,
-  concertGallerySectionData,
-  photoGallerySectionData,
-  finalMessageData,
-  masonryGalleryData,
-  videoData,
-} from '@/data/siteData';
+  scenePreloadImages,
+  galleryCards,
+  growGrid,
+  splitSlide,
+  slideRows,
+  growClip,
+  footstepBeats,
+  isefeScene,
+  singles,
+  videoScenes,
+  floatingScene,
+  voiceScene,
+  monologueScenes,
+  gridScenes,
+  memorySlots,
+  memoryText,
+  finale,
+  ending,
+} from '@/data/scenes';
+import { horizontalGalleryData, monologueTexts } from '@/data/content';
 
-// Loading fallback for lazy components
-const SectionLoader = () => (
-  <div className="flex min-h-[50vh] items-center justify-center">
-    <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-  </div>
-);
+import '@/styles/scenes.css';
 
 const Index = () => {
   const lenisRef = useLenis();
-  const [isStarted, setIsStarted] = useState(false);
+  const [started, setStarted] = useState(false);
+  const { ready, progress } = useImagePreloader(scenePreloadImages);
 
-  const handleStart = useCallback(() => {
-    // Attempt to start background music upon user interaction
-    window.dispatchEvent(new CustomEvent('startBackgroundMusic'));
-    setIsStarted(true);
-
-    if (lenisRef.current) {
-      // Start lenis first if it was stopped
-      lenisRef.current.start();
-      lenisRef.current.scrollTo(window.innerHeight, {
-        duration: 1.5,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
+  // 레퍼런스 게이트: 시작 전 스크롤 잠금 → 시작 후 Lenis 재개
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    const html = document.documentElement;
+    if (!started) {
+      html.style.overflow = 'hidden';
+      lenis?.stop();
+    } else {
+      html.style.overflow = '';
+      lenis?.start();
     }
-  }, [lenisRef]);
+    return () => {
+      html.style.overflow = '';
+    };
+  }, [started, lenisRef]);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
     document.documentElement.classList.add('lenis', 'lenis-smooth');
     return () => {
       document.documentElement.classList.remove('lenis', 'lenis-smooth');
-      // Ensure body scroll is restored on unmount
-      document.body.style.overflow = '';
     };
   }, []);
 
-  // Effect to manage scrolling based on isStarted state
-  useEffect(() => {
-    if (!isStarted) {
-      document.body.style.overflow = 'hidden';
-      if (lenisRef.current) {
-        lenisRef.current.stop();
-      }
-    } else {
-      document.body.style.overflow = '';
-      if (lenisRef.current) {
-        lenisRef.current.start();
-      }
-    }
-  }, [isStarted, lenisRef]);
+  const handleStart = useCallback(() => {
+    window.dispatchEvent(new CustomEvent('startBackgroundMusic'));
+    setStarted(true);
+  }, []);
 
   return (
-    <main>
-      {/* Dynamic Background */}
-      <DynamicBackground />
+    <main className="relative">
+      <Preloader progress={progress} ready={ready} />
+      <LandingGate started={started} ready={ready} onStart={handleStart} />
 
-      {/* Global UI elements */}
       <ScrollProgress />
       <BackgroundMusic />
       <Navigation />
 
-      {/* Landing (Critical - Above the fold) */}
-      <LandingSection onStart={handleStart} />
-
-      {/* Disclaimer */}
+      {/* 1. 디스클레이머 */}
       <DisclaimerSection />
 
-      {/* Lazy-loaded content sections */}
-      <Suspense fallback={<SectionLoader />}>
-        {/* Opening Sequence */}
-        <MonologueSection lines={monologueTexts.opening} />
+      {/* 2. WebGL 파동 인트로 + 모놀로그 2씬 */}
+      <WaveIntroBlock linesA={monologueTexts.opening} linesB={monologueTexts.openingContinue} />
 
-        <SectionWrapper dividerBefore={DIVIDERS.line}>
-          <MonologueSection lines={monologueTexts.openingContinue} />
-        </SectionWrapper>
+      {/* 3. 가로 슬라이드 갤러리 */}
+      <HorizontalGalleryScene
+        cards={galleryCards}
+        description={horizontalGalleryData.first.description}
+        linkText={horizontalGalleryData.first.linkText}
+      />
 
-        {/* Gallery Sequence */}
-        <SectionDivider type="gradient" fromColor="hsl(20, 10%, 8%)" toColor="transparent" />
+      {/* 4. 3×3 그리드 확대 → 풀페이지 */}
+      <GrowGridScene {...growGrid} />
 
-        <HorizontalGallerySection
-          images={galleryImages1}
-          description={horizontalGalleryData.first.description}
-          linkText={horizontalGalleryData.first.linkText}
-          linkUrl={horizontalGalleryData.first.linkUrl}
-          title={horizontalGalleryData.first.title}
-          height="500vh"
-        />
+      {/* 5. sticky 가로 슬라이드 (텍스트 + 와이드 이미지) */}
+      <StickySplitSlideScene {...splitSlide} />
 
+      {/* 6. 좌/우 스프링 슬라이드 3행 */}
+      <SlideRowsScene rows={slideRows} />
 
+      {/* 7. 클립패스로 열리는 풀페이지 */}
+      <GrowClipScene {...growClip} />
 
-        {/* Rewind Sequence */}
-        <SectionWrapper dividerBefore={DIVIDERS.line}>
-          <ZoomImageSection
-            imageSrc={zoomImageData.rewind.src}
-            imageAlt={zoomImageData.rewind.alt}
-            overlayText={zoomImageData.rewind.overlayText}
-            subText={zoomImageData.rewind.subText}
-          />
-        </SectionWrapper>
+      {/* 8. 세로 진행선 타임라인 */}
+      <TimelineScene beats={footstepBeats} />
 
-        {/* First Miracle Text */}
-        <ParallaxTextSection
-          heading={parallaxTexts.firstMiracle.heading}
-          lines={parallaxTexts.firstMiracle.lines}
-          variant="purple"
-        />
+      {/* 9. 고정 이미지 + 하단 캡션 */}
+      <PinnedImageCaptionScene image={isefeScene.image} caption={isefeScene.caption} />
 
-        <ParallaxTextSection
-          lines={parallaxTexts.firstMiracleContinue.lines}
-          variant="bright-purple"
-        />
+      {/* 10. 싱글 hover 4열 */}
+      <HoverColumnsScene items={singles} />
 
-        {/* Singles Zoom */}
-        <SectionWrapper
-          dividerBefore={DIVIDERS.gradientToDark('hsl(260, 15%, 6%)')}
-          dividerAfter={DIVIDERS.line}
-        >
-          <ZoomImageSection
-            imageSrc={zoomImageData.singles.src}
-            imageAlt={zoomImageData.singles.alt}
-          />
-        </SectionWrapper>
+      {/* 11. 로컬 영상 커버 → 재생 (레퍼런스 YouTube 커버 인터랙션) */}
+      <VideoCoverScene {...videoScenes[0]} />
 
-        {/* Triple Image Sequence */}
-        <TripleImageSection
-          images={anotherWorldImages}
-          topText={tripleImageData.anotherWorld.topText}
-          title={tripleImageData.anotherWorld.title}
-        />
+      {/* 12. 부유하는 blur 이미지 */}
+      <FloatingBlurScene {...floatingScene} />
 
-        <TripleImageSection
-          images={showdownImages}
-          topText={tripleImageData.showdown.topText}
-          title={tripleImageData.showdown.title}
-        />
+      {/* 13. 보이스 파형 (wavesurfer) */}
+      <VoiceWaveScene {...voiceScene} />
 
-        <TripleImageSection
-          images={lockdownImages}
-          topText={tripleImageData.lockdown.topText}
-          title={tripleImageData.lockdown.title}
-        />
+      {/* 14. 배경 모놀로그 ×3 */}
+      {monologueScenes.slice(0, 3).map((scene, index) => (
+        <MonologueBackgroundScene key={index} {...scene} />
+      ))}
 
-        {/* Video Sections */}
-        <SectionWrapper dividerBefore={DIVIDERS.line}>
-          <VideoSection
-            src={videoData.laVieBoheme1}
-            title="La Vie Boheme Part.1"
-            className="bg-black"
-          />
-        </SectionWrapper>
+      {/* 15. 영상 2 */}
+      <VideoCoverScene {...videoScenes[1]} />
 
-        <SectionWrapper dividerBefore={DIVIDERS.line} dividerAfter={DIVIDERS.line}>
-          <VideoSection
-            src={videoData.laVieBoheme2}
-            title="La Vie Boheme Part.2"
-            className="bg-black"
-          />
-        </SectionWrapper>
+      {/* 16. 배경 모놀로그 (중앙) */}
+      <MonologueBackgroundScene {...monologueScenes[3]} />
 
-        {/* Another World Zoom */}
-        <SectionWrapper
-          dividerBefore={DIVIDERS.gradientFromDark('hsl(260, 15%, 6%)')}
-          dividerAfter={DIVIDERS.line}
-        >
-          <ZoomImageSection
-            imageSrc={zoomImageData.anotherWorld.src}
-            imageAlt={zoomImageData.anotherWorld.alt}
-            overlayText={zoomImageData.anotherWorld.overlayText}
-            subText={zoomImageData.anotherWorld.subText}
-          />
-        </SectionWrapper>
+      {/* 17. 고정 그리드 c-1 / c-2 / c-3 */}
+      {gridScenes.map((scene, index) => (
+        <PinnedGridScene key={index} {...scene} />
+      ))}
 
-        {/* Dimension Text + Images */}
-        <ParallaxTextSection
-          heading={parallaxTexts.dimension.heading}
-          lines={parallaxTexts.dimension.lines}
-          variant="purple"
-        />
+      {/* 18. 23장 기억 콜라주 */}
+      <MemoryCollageScene slots={memorySlots} text={memoryText} />
 
-        <ImageRevealSection images={webtoonImages} layout="row" />
+      {/* 19. 650vh 피날레 (3겹 배경 + 문구 페이즈) */}
+      <SingFinaleScene {...finale} />
 
-        <ParallaxTextSection
-          heading={parallaxTexts.trafficLight.heading}
-          lines={parallaxTexts.trafficLight.lines}
-          variant="bright-purple"
-        />
-
-        <ImageRevealSection images={trafficLightImages} layout="row" />
-
-        <ParallaxTextSection
-          heading={parallaxTexts.mashup.heading}
-          lines={parallaxTexts.mashup.lines}
-          variant="purple"
-        />
-
-        <ImageRevealSection images={mashupImages} layout="row" />
-
-        {/* Festival Sequence */}
-        <SectionWrapper
-          dividerBefore={DIVIDERS.gradientToDark('hsl(280, 20%, 5%)')}
-          dividerAfter={DIVIDERS.line}
-        >
-          <ZoomImageSection
-            imageSrc={zoomImageData.festival.src}
-            imageAlt={zoomImageData.festival.alt}
-            overlayText={zoomImageData.festival.overlayText}
-            subText={zoomImageData.festival.subText}
-          />
-        </SectionWrapper>
-
-        <ImageRevealSection images={festivalImages} layout="grid" />
-
-        {/* Fan Story Sequence */}
-
-
-        <MonologueSection lines={monologueTexts.fanStory} variant="deep-purple" />
-
-        <FanStorySection
-          images={fanImages}
-          topText={fanStorySectionData.topText}
-        />
-
-        {/* Streaming Section */}
-        <SectionWrapper
-          dividerBefore={DIVIDERS.gradientToDark('hsl(220, 15%, 6%)')}
-          dividerAfter={DIVIDERS.gradientFromDark('hsl(220, 15%, 6%)')}
-        >
-          <StreamingSection
-            images={streamingImages}
-            text={streamingSectionData.text}
-          />
-        </SectionWrapper>
-
-        {/* Concert Sequence */}
-        <SectionWrapper dividerAfter={DIVIDERS.line}>
-          <ImageRevealSection images={concertImages1} layout="stacked" />
-        </SectionWrapper>
-
-        <MonologueSection lines={monologueTexts.concert} variant="dark" />
-
-        <ImageRevealSection images={concertImages2} layout="stacked" />
-
-        <ConcertGallerySection
-          images={concertImages3}
-          topText={concertGallerySectionData.first.topText}
-        />
-
-        <ConcertGallerySection images={concertImages4} />
-
-        {/* Photo Gallery */}
-        <SectionWrapper
-          dividerBefore={DIVIDERS.gradientToDark('hsl(270, 25%, 4%)')}
-          dividerAfter={DIVIDERS.gradientFromDark('hsl(270, 25%, 4%)')}
-        >
-          <PhotoGallerySection
-            images={photoGalleryImages}
-            topText={photoGallerySectionData.topText}
-          />
-        </SectionWrapper>
-
-
-
-        {/* Final Message - Scrollytelling */}
-        <FinalMessageSection slides={finalMessageData.slides} />
-
-        {/* Credits */}
-        <CreditsSection />
-      </Suspense>
+      {/* 20. 엔딩 로고 */}
+      <EndingScene {...ending} />
     </main>
   );
 };

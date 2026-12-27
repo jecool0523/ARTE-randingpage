@@ -1,0 +1,1480 @@
+/* ==========================================================================
+   ARTE History — 레퍼런스(EVER PURPLE /ine)의 핀 씬·모션·인터랙션을
+   ARTE 페이지용으로 옮긴 씬 스타일. 모든 클래스는 arte- 접두사 사용.
+   ========================================================================== */
+
+html {
+  position: relative;
+}
+
+.arte-scene {
+  position: relative;
+  width: 100%;
+  clip-path: inset(0 0 0 0);
+}
+
+.arte-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.arte-h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.arte-title-md {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.arte-sm {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: -0.006em;
+  color: inherit;
+}
+
+.arte-cap {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.004em;
+  color: inherit;
+}
+
+.arte-keep {
+  word-break: keep-all;
+}
+
+.arte-muted {
+  color: #8d8d8d;
+}
+
+.arte-pre {
+  white-space: pre-line;
+}
+
+.arte-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity 0.3s ease;
+}
+.arte-link-btn:hover {
+  opacity: 1;
+}
+.arte-link-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.arte-chevron-down {
+  transform: rotate(90deg);
+  animation: arte-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes arte-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 5px; }
+}
+
+/* ---------- 1. Preloader ---------- */
+.arte-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  will-change: opacity;
+}
+.arte-preloader[data-exiting='true'] {
+  pointer-events: none;
+}
+.arte-preloader__inner {
+  width: min(360px, 76vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.arte-preloader__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: #8d8d8d;
+}
+.arte-preloader__bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  background: #1c1c1c;
+}
+.arte-preloader__fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  background: #8a2be2;
+  transition: transform 0.23s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.arte-preloader__count {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #8d8d8d;
+  align-self: flex-end;
+}
+
+/* ---------- 2. Landing gate ---------- */
+.arte-landing {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.arte-landing[data-show='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.arte-landing__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.arte-landing__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.arte-landing__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.arte-landing__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 0 6vw;
+}
+.arte-landing__title {
+  width: min(560px, 72vw);
+}
+.arte-landing__title img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.45));
+}
+.arte-landing__subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #f5f5f5;
+}
+.arte-landing__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  cursor: pointer;
+  transition: background 0.4s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.4s ease;
+}
+.arte-landing__cta:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.arte-landing__cta:disabled {
+  opacity: 0.4;
+  cursor: wait;
+}
+.arte-landing__cta svg {
+  width: 16px;
+  height: 16px;
+}
+.arte-landing__foot {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #e6e6e6;
+  opacity: 0.9;
+}
+
+/* ---------- 3. Disclaimer ---------- */
+.arte-disclaimer-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  width: 90vw;
+  max-width: 900px;
+  word-break: keep-all;
+}
+.arte-disclaimer {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  z-index: 6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  color: #cfcfcf;
+  pointer-events: none;
+}
+.arte-disclaimer svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 4. Wave intro ---------- */
+.arte-wave-wrap {
+  position: relative;
+  background: #000;
+}
+.arte-wave-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+.arte-wave-bg canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.arte-wave-gap {
+  position: relative;
+  z-index: 2;
+  height: 30vh;
+  background: #000;
+}
+.arte-wave-section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6vw;
+  color: #fff;
+}
+.arte-wave-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  max-width: 78rem;
+  word-break: keep-all;
+}
+.arte-wave-text p {
+  color: rgba(255, 255, 255, 0.92);
+}
+.arte-wave-bridge {
+  position: relative;
+  z-index: 2;
+  height: 500px;
+  background: linear-gradient(to bottom, #000 0%, #fff 100%);
+}
+
+/* ---------- 5. Horizontal slide gallery ---------- */
+.arte-hgallery {
+  background: #fff;
+  min-height: 200vh;
+}
+.arte-hgallery__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+  overflow: hidden;
+}
+.arte-hgallery__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-hgallery__wrapper {
+  position: relative;
+  z-index: 1;
+  height: 90vh;
+  margin-top: 5vh;
+  padding-top: 5vh;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  overflow: hidden;
+}
+.arte-hgallery__track {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding-left: 5vw;
+  width: fit-content;
+  min-height: 60%;
+  flex: 3;
+}
+.arte-hgallery__track > [data-gallery-track] {
+  display: flex;
+  gap: 20px;
+  width: fit-content;
+  will-change: transform;
+}
+.arte-hgallery__card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  aspect-ratio: var(--ratio, 1);
+  width: fit-content;
+  flex: none;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+.arte-hgallery__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-hgallery__meta {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5vw;
+  gap: 24px;
+}
+.arte-hgallery__desc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 620px;
+  padding-left: 16px;
+  white-space: pre-line;
+}
+.arte-hgallery__song {
+  position: absolute;
+  right: 5vw;
+  bottom: 5vh;
+  max-width: 42vw;
+  text-align: right;
+  line-height: 1.55;
+}
+
+/* ---------- 6. Grow-up grid ---------- */
+.arte-grow-grid {
+  position: absolute;
+  left: 5vw;
+  top: 5vh;
+  width: 90vw;
+  height: 90vh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+  align-content: center;
+  transform-origin: center center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 1s opacity cubic-bezier(0.19, 1, 0.22, 1), 1s visibility cubic-bezier(0.19, 1, 0.22, 1);
+}
+.arte-grow-grid[data-show='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+.arte-grow-grid__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--ratio, 1);
+  background: #f5f5f5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.arte-grow-grid__cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-grow-full {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.arte-grow-full__bg {
+  position: absolute;
+  inset: 0;
+}
+.arte-grow-full__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-grow-full__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 89.12%);
+}
+.arte-grow-full__center {
+  width: 80%;
+  max-width: 460px;
+  text-align: center;
+  color: #fff;
+  word-break: keep-all;
+}
+.arte-grow-full__logo {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto 1.8em;
+}
+.arte-grow-full__logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.arte-grow-bottom {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: -0.006em;
+  word-break: keep-all;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- 7. Sticky split slide (First miracle) ---------- */
+.arte-split__wrapper {
+  height: 90vh;
+  margin-top: 5vh;
+  padding: 5vh 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.arte-split__track {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  width: fit-content;
+  min-height: 60%;
+  flex: 1;
+  padding-left: 5vw;
+  will-change: transform;
+}
+.arte-split__area {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex: none;
+}
+.arte-split__area--text {
+  width: 500px;
+  max-width: 85vw;
+  align-items: center;
+  padding-left: 5vw;
+  box-sizing: content-box;
+}
+.arte-split__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #fff;
+  width: 100%;
+  word-break: keep-all;
+}
+.arte-split__text .arte-heading {
+  font-weight: 700;
+}
+.arte-split__img {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 3728 / 1656;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* ---------- 8. Slide rows ---------- */
+.arte-rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10vh;
+  min-height: 140vh;
+  padding: 10vh 0;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+.arte-rows__row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: min(30vw, 30vh);
+  max-height: 300px;
+  margin-left: 10vw;
+}
+.arte-rows__row--end {
+  align-items: flex-end;
+  margin-left: 0;
+  margin-right: 10vw;
+}
+.arte-rows__images {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  height: 100%;
+  flex: 1;
+}
+.arte-rows__row--end .arte-rows__images {
+  margin-left: auto;
+}
+.arte-rows__img {
+  position: relative;
+  aspect-ratio: 500 / 280;
+  height: 100%;
+  flex: none;
+  overflow: hidden;
+  background: #111;
+}
+.arte-rows__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-rows__desc {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.arte-rows__row--end .arte-rows__desc {
+  text-align: right;
+}
+
+/* ---------- 9. Another world grow (clip-path) ---------- */
+.arte-another {
+  background: #000;
+}
+.arte-another__text {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  z-index: 0;
+  text-align: center;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+}
+.arte-another__full {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform, clip-path;
+}
+.arte-another__full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 10. Footstep timeline ---------- */
+.arte-foot {
+  position: relative;
+  height: 1500px;
+  background: #fff;
+  color: #000;
+  overflow: hidden;
+  margin-top: -1px;
+}
+.arte-foot__line {
+  position: absolute;
+  left: 50%;
+  top: 100px;
+  width: 3px;
+  height: calc(100% - 200px);
+  border-radius: 5px;
+  background: #000;
+  will-change: clip-path;
+}
+.arte-foot__beat {
+  position: absolute;
+  max-width: 38vw;
+}
+.arte-foot__beat--left {
+  left: 50%;
+  margin-left: 32px;
+}
+.arte-foot__beat--right {
+  right: 50%;
+  margin-right: 32px;
+  text-align: right;
+}
+.arte-foot__beat::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000;
+  border: 6px solid #fff;
+}
+.arte-foot__beat--left::before {
+  left: -43px;
+}
+.arte-foot__beat--right::before {
+  right: -45px;
+}
+.arte-foot__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.009em;
+}
+.arte-foot__cap {
+  margin: 0.5em 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #646464;
+  word-break: keep-all;
+}
+.arte-foot__images {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: 0.6em;
+  min-height: 140px;
+}
+.arte-foot__img {
+  position: relative;
+  height: 200px;
+  aspect-ratio: var(--ratio, 1.5);
+  overflow: hidden;
+  background: #eee;
+}
+.arte-foot__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 11. Isefe / pinned image caption ---------- */
+.arte-isefe {
+  background: #000;
+}
+.arte-isefe__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 85vh;
+  overflow: hidden;
+}
+.arte-isefe__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-isefe__caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 15vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5vw;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+/* ---------- 12. Singles hover columns ---------- */
+.arte-singles {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.arte-singles__col {
+  position: relative;
+  flex: 1;
+  display: flex;
+  color: #fff;
+  border-left: 1px solid #393939;
+  border-right: 1px solid #393939;
+  overflow: hidden;
+  background: #050505;
+}
+.arte-singles__col[data-link='true'] {
+  cursor: pointer;
+}
+.arte-singles__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.arte-singles__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0% 0% 0%);
+  transition: 0.6s clip-path cubic-bezier(0.19, 1, 0.22, 1);
+}
+@media (hover: hover) {
+  .arte-singles__col:hover .arte-singles__bg img {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+.arte-singles__meta {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  margin-bottom: 48px;
+  margin-left: 96px;
+  padding-right: 20px;
+}
+.arte-singles__meta h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
+  color: #fff;
+  word-break: keep-all;
+}
+
+/* ---------- 13. Video cover (YouTube-cover interaction) ---------- */
+.arte-yt__bg {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.arte-yt__video,
+.arte-yt__image,
+.arte-yt__gradient,
+.arte-yt__solid {
+  position: absolute;
+  inset: 0;
+}
+.arte-yt__video {
+  z-index: 0;
+}
+.arte-yt__video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+.arte-yt__image {
+  z-index: 1;
+  pointer-events: none;
+}
+.arte-yt__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-yt__gradient {
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 72.22%, #000 96.3%);
+}
+.arte-yt__solid {
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(9, 9, 9, 0.6);
+}
+.arte-yt__image,
+.arte-yt__gradient,
+.arte-yt__solid,
+.arte-yt__foreground {
+  transition: 0.6s opacity cubic-bezier(0.19, 1, 0.22, 1);
+}
+.arte-yt__foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 5vw;
+  gap: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+.arte-yt__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin-top: -70px;
+  pointer-events: none;
+}
+.arte-yt__play svg {
+  width: 64px;
+  height: 64px;
+  transition: 0.6s transform cubic-bezier(0.19, 1, 0.22, 1);
+  transform: scale(1);
+}
+.arte-scene[data-yt-state='idle'] .arte-yt__foreground:hover .arte-yt__play svg,
+.arte-scene[data-yt-state='paused'] .arte-yt__foreground:hover .arte-yt__play svg {
+  transform: scale(1.2);
+}
+.arte-yt__content {
+  margin-top: 60px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  word-break: keep-all;
+}
+.arte-scene[data-yt-state='playing'] .arte-yt__foreground {
+  opacity: 0;
+  pointer-events: none;
+}
+.arte-scene[data-yt-state='playing'] .arte-yt__image,
+.arte-scene[data-yt-state='playing'] .arte-yt__gradient,
+.arte-scene[data-yt-state='playing'] .arte-yt__solid {
+  opacity: 0;
+}
+
+/* ---------- 14. Blurry recall ---------- */
+.arte-blurry {
+  background: linear-gradient(180deg, #090909 0%, #00042a 100%);
+}
+.arte-blurry__text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: max-content;
+  max-width: 88%;
+  text-align: center;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.75;
+  word-break: keep-all;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+}
+.arte-float {
+  position: absolute;
+  will-change: transform;
+}
+.arte-float[data-index='0'] { left: 10%; top: 30%; z-index: 3; }
+.arte-float[data-index='1'] { left: 30%; top: 90%; z-index: 0; }
+.arte-float[data-index='2'] { left: 60%; top: 30%; z-index: 0; }
+.arte-float[data-index='3'] { left: 70%; top: 60%; z-index: 0; }
+.arte-float__image {
+  position: relative;
+  width: min(300px, 26vw);
+  aspect-ratio: 490 / 276;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #14121a;
+}
+.arte-float__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-float__blur {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+/* ---------- 15. Voice waveform ---------- */
+.arte-voice {
+  background: #000;
+  color: #fff;
+}
+.arte-voice__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(9, 9, 9, 0.55);
+  pointer-events: none;
+}
+.arte-voice__top {
+  position: absolute;
+  left: 5vw;
+  top: 10vh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.arte-voice__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: max-content;
+  max-width: 86%;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.75;
+  color: #fff;
+  word-break: keep-all;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.7);
+}
+.arte-voice__player {
+  position: absolute;
+  left: 0;
+  bottom: 110px;
+  z-index: 3;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+.arte-voice__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 0;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.arte-voice__btn:hover {
+  transform: scale(1.06);
+}
+.arte-voice__btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.arte-voice__wave {
+  width: 500px;
+  max-width: 100%;
+  min-width: 200px;
+  height: 64px;
+}
+
+/* ---------- 16. Monologue background scenes ---------- */
+.arte-mono {
+  background: #000;
+  color: #fff;
+  margin-top: -1px;
+}
+.arte-mono__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.arte-mono__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-mono__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 72.22%, #000 96.3%);
+}
+.arte-mono__text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88%;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.75;
+  color: #fff;
+  word-break: keep-all;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+}
+.arte-mono__text--center {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.arte-mono__text--bottom {
+  bottom: 7vh;
+}
+
+/* ---------- 17. Pinned grid scenes ---------- */
+.arte-gridscene {
+  background: #000;
+  margin-top: -1px;
+  color: #fff;
+}
+.arte-gridscene__wrap {
+  position: absolute;
+  left: 5vw;
+  top: 5vh;
+  width: 90vw;
+  height: 90vh;
+  max-width: 90%;
+  max-height: 90%;
+}
+.arte-gridscene__grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 20px;
+}
+.arte-gridscene--c3 .arte-gridscene__grid {
+  opacity: 0.5;
+}
+.arte-gridscene__col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.arte-gridscene--c2 .arte-gridscene__col:nth-child(1) { flex: 6; }
+.arte-gridscene--c2 .arte-gridscene__col:nth-child(2) { flex: 4; }
+.arte-gridscene__cell {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #111;
+}
+.arte-gridscene__cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-gridscene__text {
+  position: absolute;
+  left: calc(5vw + 20px);
+  bottom: calc(5vh + 20px);
+  z-index: 2;
+  max-width: 82vw;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- 18. Memory collage ---------- */
+.arte-memory {
+  position: relative;
+  height: 10560px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 5.6%, #d8cef2 29.38%, #b292d6 60.96%, #2f1042 97.87%);
+}
+.arte-memory__photo {
+  position: absolute;
+  width: calc(100vw * var(--w) / 1920);
+  max-width: calc(var(--w) * 1px);
+  aspect-ratio: var(--w) / var(--h);
+  top: var(--top);
+  min-width: 200px;
+  overflow: hidden;
+  background: #838383;
+}
+.arte-memory__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-memory__text {
+  position: absolute;
+  left: calc(50% - 475px / 2 - 0.5px);
+  top: 10260px;
+  width: 475px;
+  text-align: center;
+  color: #fcfcfc;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+/* ---------- 19. So I sing finale ---------- */
+.arte-finale {
+  background: #000;
+  color: #fff;
+}
+.arte-finale__f {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #8a2be2;
+}
+.arte-finale__w {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.arte-finale__w canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.arte-finale__i {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.arte-finale__i img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-finale__text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 86%;
+  text-align: center;
+  word-break: keep-all;
+}
+.arte-finale__text h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 0 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 20. Ending logo ---------- */
+.arte-ending {
+  background: #000;
+  color: #fff;
+  margin-top: -1px;
+}
+.arte-ending__bg {
+  position: absolute;
+  inset: 0;
+}
+.arte-ending__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.arte-ending__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+}
+.arte-ending__logos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6vw;
+}
+.arte-ending__brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.arte-ending__brand img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+.arte-ending__title {
+  width: min(360px, 36vw);
+  margin-left: auto;
+}
+.arte-ending__title img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- responsive (reference breakpoint: 760px) ---------- */
+@media screen and (max-width: 760px) {
+  .arte-landing__subtitle {
+    font-size: 15px;
+  }
+  .arte-landing__foot {
+    font-size: 12px;
+    bottom: 26px;
+  }
+
+  .arte-hgallery__wrapper {
+    height: 85vh;
+    padding-bottom: 0;
+  }
+  .arte-hgallery__song {
+    position: absolute;
+    right: 5vw;
+    bottom: 1vh;
+    max-width: 60vw;
+  }
+  .arte-hgallery__meta {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .arte-split__track {
+    gap: 16px;
+  }
+  .arte-split__area--text {
+    width: auto;
+    max-width: 85vw;
+  }
+
+  .arte-rows {
+    gap: 6vh;
+    padding-top: 5vh;
+    padding-bottom: 5vh;
+  }
+  .arte-rows__row {
+    height: auto;
+    max-height: none;
+    margin-left: 5vw;
+    margin-right: 5vw;
+  }
+  .arte-rows__row--end {
+    margin-right: 5vw;
+  }
+  .arte-rows__images {
+    height: 140px;
+    flex: none;
+  }
+  .arte-rows__img {
+    aspect-ratio: 500 / 280;
+    height: 100%;
+  }
+  .arte-rows__row {
+    overflow: hidden;
+  }
+
+  .arte-foot__line {
+    left: 20px;
+  }
+  .arte-foot__beat,
+  .arte-foot__beat--right {
+    left: 40px;
+    right: auto;
+    margin-left: 20px;
+    margin-right: 0;
+    text-align: left;
+    max-width: calc(100vw - 78px);
+  }
+  .arte-foot__beat--left::before,
+  .arte-foot__beat--right::before {
+    left: -50px;
+    right: auto;
+  }
+  .arte-foot__images {
+    flex-wrap: wrap;
+    min-height: unset;
+  }
+  .arte-foot__img {
+    height: 130px;
+  }
+
+  .arte-singles {
+    flex-direction: column;
+  }
+  .arte-singles__col {
+    min-height: 25vh;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid #393939;
+  }
+  .arte-singles__bg img {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 0.7;
+  }
+  .arte-singles__meta {
+    margin-left: 20px;
+    margin-bottom: 56px;
+  }
+  .arte-singles__meta h3 {
+    font-size: 20px;
+  }
+  .arte-yt__content {
+    margin-top: 40px;
+  }
+
+  .arte-float[data-index='0'] { left: 5%; top: 30%; }
+  .arte-float[data-index='1'] { left: 10%; top: 90%; }
+  .arte-float[data-index='2'] { left: 45%; top: 30%; }
+  .arte-float[data-index='3'] { left: 55%; top: 60%; }
+  .arte-float__image {
+    width: 160px;
+  }
+
+  .arte-voice__player {
+    bottom: 96px;
+  }
+
+  .arte-gridscene__grid {
+    gap: 10px;
+  }
+  .arte-gridscene__col {
+    gap: 10px;
+  }
+
+  .arte-memory {
+    height: 5280px;
+  }
+  .arte-memory__photo {
+    min-width: 100px;
+    top: var(--top-m);
+  }
+  .arte-memory__text {
+    left: 5vw;
+    right: 5vw;
+    width: auto;
+    top: 5130px;
+  }
+
+  .arte-ending__logos {
+    flex-direction: column;
+    gap: 5vh;
+  }
+  .arte-ending__title {
+    width: min(300px, 85vw);
+    margin-left: 0;
+  }
+}

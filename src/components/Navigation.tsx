@@ -1,7 +1,8 @@
 import { memo, useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronUp } from 'lucide-react';
-import { navigationChapters, navigationLabels, NavigationChapter } from '@/data/siteData';
+import { navigationChapters, navigationLabels } from '@/data/navigation';
+import type { NavigationChapter } from '@/data/navigation';
 
 export const Navigation = memo(function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
