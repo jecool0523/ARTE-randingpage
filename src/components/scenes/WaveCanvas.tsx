@@ -7,7 +7,7 @@ void main() {
 }
 `;
 
-// 레퍼런스 EVER PURPLE /ine 의 WebGL 파동 셰이더를 그대로 옮긴 것 (보라 #8a2ce2)
+// 레퍼런스 EVER PURPLE /ine 의 WebGL 파동 셰이더를 ARTE용으로 옮긴 것 (무대 커튼 남색 #1c3270 팔레트)
 const FRAGMENT_SHADER = `
 precision highp float;
 uniform float u_time;
@@ -47,11 +47,11 @@ void main() {
   float p = perlinNoise2D(st);
 
   // 레퍼런스 원본은 일부 시점에 전체가 검게 떨어지는 구간이 있어,
-  // 같은 보라(#8a2ce2) 팔레트 안에서 물결이 항상 보이도록 위상을 재매핑했다.
+  // 무대 배경 커튼에서 뽑은 남색(#1c3270) 팔레트 안에서 물결이 항상 보이도록 위상을 재매핑했다.
   float wave = 0.5 + 0.5 * sin((p - 1.1) * 2.8);
-  vec3 base = vec3(0.541176, 0.168627, 0.8862745);
-  vec3 light = vec3(0.80, 0.62, 1.0);
-  vec3 deep = vec3(0.23, 0.06, 0.45);
+  vec3 base = vec3(0.109804, 0.196078, 0.439216);
+  vec3 light = vec3(0.400000, 0.530000, 0.850000);
+  vec3 deep = vec3(0.035000, 0.066667, 0.180392);
   vec3 col = mix(base, light, smoothstep(0.6, 1.0, wave) * 0.9);
   col = mix(col, deep, smoothstep(0.4, 0.0, wave) * 0.9);
   gl_FragColor = vec4(col, 1.0);

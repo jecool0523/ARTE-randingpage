@@ -15,8 +15,8 @@
     --popover: 0 0% 6%;
     --popover-foreground: 0 0% 95%;
 
-    /* Ever Purple 테마 색상 (보라색 계열) */
-    --primary: 260 70% 65%;
+    /* 무대 배경 커튼 남색 테마 */
+    --primary: 224 58% 60%;
     --primary-foreground: 0 0% 4%;
 
     --secondary: 0 0% 12%;
@@ -33,12 +33,12 @@
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 260 70% 65%;
+    --ring: 224 58% 60%;
 
     --radius: 0.5rem;
 
     /* Custom design tokens */
-    --warm-glow: 265 80% 70%;
+    --warm-glow: 224 70% 65%;
     --text-hero: 0 0% 98%;
     --text-body: 0 0% 85%;
     --text-muted: 0 0% 55%;

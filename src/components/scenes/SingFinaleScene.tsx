@@ -24,7 +24,7 @@ const FinaleLine = ({ progress, text, range }: FinaleLineProps) => {
 export const SingFinaleScene = ({ groupA, groupB, image }: FinaleData) => {
   const { ref, progress } = useSceneProgress<HTMLElement>();
   const inView = useInView(ref, { amount: 0.05 });
-  const purpleOpacity = useRange(progress, [0.2, 0.55], [1, 0]);
+  const navyOpacity = useRange(progress, [0.2, 0.55], [1, 0]);
   const imageOpacity = useRange(progress, [0.6, 0.82], [0, 1]);
   const groupAOpacity = useRange(progress, [0.86, 0.9], [1, 0]);
   const groupBOpacity = useRange(progress, [0.9, 0.94], [0, 1]);
@@ -35,7 +35,7 @@ export const SingFinaleScene = ({ groupA, groupB, image }: FinaleData) => {
         <div className="arte-finale__w" aria-hidden="true">
           <WaveCanvas active={inView} />
         </div>
-        <motion.div className="arte-finale__f" style={{ opacity: purpleOpacity }} />
+        <motion.div className="arte-finale__f" style={{ opacity: navyOpacity }} />
         <motion.div className="arte-finale__i" style={{ opacity: imageOpacity }}>
           <img src={image} alt="" />
         </motion.div>
