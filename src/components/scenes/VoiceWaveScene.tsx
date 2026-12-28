@@ -76,6 +76,16 @@ export const VoiceWaveScene = ({
     };
   }, [audioUrl]);
 
+  // 영상 재생을 시작하면 보이스 메모도 멈춰 영상 소리에 집중하게 한다
+  useEffect(() => {
+    const pauseForVideo = () => {
+      const ws = waveSurferRef.current;
+      if (ws && ws.isPlaying()) ws.pause();
+    };
+    window.addEventListener('arte:video-play', pauseForVideo);
+    return () => window.removeEventListener('arte:video-play', pauseForVideo);
+  }, []);
+
   const toggle = () => {
     const ws = waveSurferRef.current;
     if (!ws || !ready) return;

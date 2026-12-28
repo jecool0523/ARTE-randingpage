@@ -50,7 +50,7 @@ void main() {
   // 무대 배경 커튼에서 뽑은 남색(#1c3270) 팔레트 안에서 물결이 항상 보이도록 위상을 재매핑했다.
   float wave = 0.5 + 0.5 * sin((p - 1.1) * 2.8);
   vec3 base = vec3(0.109804, 0.196078, 0.439216);
-  vec3 light = vec3(0.400000, 0.530000, 0.850000);
+  vec3 light = vec3(0.340000, 0.470000, 0.800000);
   vec3 deep = vec3(0.035000, 0.066667, 0.180392);
   vec3 col = mix(base, light, smoothstep(0.6, 1.0, wave) * 0.9);
   col = mix(col, deep, smoothstep(0.4, 0.0, wave) * 0.9);

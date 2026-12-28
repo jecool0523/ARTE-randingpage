@@ -61,6 +61,7 @@ export const HorizontalGalleryScene = ({ cards, description, linkText }: Horizon
 
         <div
           className="arte-hgallery__wrapper"
+          data-has-bg={activeCard.background ? 'true' : 'false'}
           style={{ color: activeCard.background ? '#ffffff' : '#000000' }}
         >
           <div ref={trackRef} className="arte-hgallery__track">

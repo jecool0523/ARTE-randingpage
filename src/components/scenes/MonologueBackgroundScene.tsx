@@ -22,7 +22,7 @@ export const MonologueBackgroundScene = ({
   const textY = useRange(progress, [0.08, 0.55], [26, 0]);
 
   return (
-    <section ref={ref} className="arte-scene arte-mono" style={{ height: '100vh' }}>
+    <section ref={ref} className="arte-scene arte-mono" data-align={align} style={{ height: '100vh' }}>
       <div className="arte-stage">
         <div className="arte-mono__bg" aria-hidden="true">
           <motion.img src={background} alt="" style={{ scale: bgScale }} />

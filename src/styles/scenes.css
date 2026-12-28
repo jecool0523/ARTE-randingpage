@@ -64,7 +64,7 @@ html {
 }
 
 .arte-muted {
-  color: #8d8d8d;
+  color: #b3b3b3;
 }
 
 .arte-pre {
@@ -284,7 +284,8 @@ html {
   align-items: center;
   gap: 4px;
   text-align: center;
-  color: #cfcfcf;
+  color: #f0f0f0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.65);
   pointer-events: none;
 }
 .arte-disclaimer svg {
@@ -348,7 +349,8 @@ html {
   word-break: keep-all;
 }
 .arte-wave-text p {
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.97);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 0, 0, 0.55);
 }
 .arte-wave-bridge {
   position: relative;
@@ -417,11 +419,32 @@ html {
 }
 .arte-hgallery__meta {
   position: relative;
+  z-index: 2;
   flex: 1;
   display: flex;
   justify-content: space-between;
   padding: 0 5vw;
   gap: 24px;
+}
+/* 배경 이미지가 깔린 카드에서는 흰 글자 가독성을 위해 하단 스크림 + 그림자를 넣는다 */
+.arte-hgallery__wrapper[data-has-bg='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+.arte-hgallery__wrapper[data-has-bg='true'] .arte-hgallery__meta {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.75);
 }
 .arte-hgallery__desc {
   display: flex;
@@ -498,7 +521,9 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 89.12%);
+  background:
+    radial-gradient(ellipse 62% 42% at 50% 48%, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0.4) 55%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.2) 60%, #000 96%);
 }
 .arte-grow-full__center {
   width: 80%;
@@ -506,6 +531,7 @@ html {
   text-align: center;
   color: #fff;
   word-break: keep-all;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.75);
 }
 .arte-grow-full__logo {
   width: 100%;
@@ -527,6 +553,7 @@ html {
   z-index: 2;
   text-align: center;
   color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.75);
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.7;
@@ -737,7 +764,7 @@ html {
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.65;
-  color: #646464;
+  color: #4a4a4a;
   word-break: keep-all;
 }
 .arte-foot__images {
@@ -812,6 +839,23 @@ html {
 .arte-singles__col[data-link='true'] {
   cursor: pointer;
 }
+/* 이미지 위 하단 라벨 가독성용 스크림 */
+.arte-singles__col::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.62) 65%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
 .arte-singles__bg {
   position: absolute;
   inset: 0;
@@ -831,11 +875,12 @@ html {
 }
 .arte-singles__meta {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin-top: auto;
   margin-bottom: 48px;
   margin-left: 96px;
   padding-right: 20px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.65);
 }
 .arte-singles__meta h3 {
   margin: 0;
@@ -934,6 +979,10 @@ html {
   flex-direction: column;
   gap: 8px;
   word-break: keep-all;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.7);
+}
+.arte-yt__content .arte-sm {
+  color: rgba(255, 255, 255, 0.95);
 }
 .arte-scene[data-yt-state='playing'] .arte-yt__foreground {
   opacity: 0;
@@ -1005,7 +1054,9 @@ html {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: rgba(9, 9, 9, 0.55);
+  background:
+    radial-gradient(ellipse 64% 34% at 50% 50%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.44) 55%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(9, 9, 9, 0.55) 55%, rgba(0, 0, 0, 0.78) 100%);
   pointer-events: none;
 }
 .arte-voice__top {
@@ -1028,10 +1079,11 @@ html {
   text-align: center;
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.75;
   color: #fff;
   word-break: keep-all;
-  text-shadow: 0 0 16px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.75);
 }
 .arte-voice__player {
   position: absolute;
@@ -1094,7 +1146,13 @@ html {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 72.22%, #000 96.3%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0.55) 80%, #000 96.3%);
+}
+/* 중앙 문구는 밝은 사진(포스터 등) 위에서도 읽히도록 방사형 스크림을 깐다 */
+.arte-mono[data-align='center'] .arte-mono__bg::after {
+  background:
+    radial-gradient(ellipse 72% 46% at 50% 50%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.46) 55%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.2) 60%, #000 96.3%);
 }
 .arte-mono__text {
   position: absolute;
@@ -1105,10 +1163,11 @@ html {
   text-align: center;
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.75;
   color: #fff;
   word-break: keep-all;
-  text-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 0, 0, 0.8);
 }
 .arte-mono__text--center {
   top: 50%;
@@ -1166,6 +1225,22 @@ html {
   height: 100%;
   object-fit: cover;
 }
+.arte-gridscene .arte-stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.68) 72%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
 .arte-gridscene__text {
   position: absolute;
   left: calc(5vw + 20px);
@@ -1175,9 +1250,10 @@ html {
   color: #fff;
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.7;
   word-break: keep-all;
-  text-shadow: 0 0 16px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 20px rgba(0, 0, 0, 0.8);
 }
 
 /* ---------- 18. Memory collage ---------- */
@@ -1211,8 +1287,10 @@ html {
   color: #fcfcfc;
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.75;
   word-break: keep-all;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- 19. So I sing finale ---------- */
@@ -1269,7 +1347,7 @@ html {
   line-height: 1.6;
   letter-spacing: -0.02em;
   color: #fff;
-  text-shadow: 0 0 16px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- 20. Ending logo ---------- */
@@ -1291,7 +1369,16 @@ html {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.28);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.34) 52%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+.arte-ending .arte-disclaimer p {
+  font-size: 15px;
+  font-weight: 500;
 }
 .arte-ending__logos {
   position: absolute;
@@ -1312,11 +1399,11 @@ html {
   min-width: 0;
 }
 .arte-ending__brand img {
-  width: 84px;
-  height: 84px;
+  width: 92px;
+  height: 92px;
   object-fit: cover;
   border-radius: 12px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 .arte-ending__title {
   width: min(360px, 36vw);

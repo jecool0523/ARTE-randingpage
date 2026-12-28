@@ -19,11 +19,18 @@ export const VideoCoverScene = ({ src, cover, title, description }: VideoSceneDa
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const handlePlay = () => setState('playing');
-    const handlePause = () => setState((prev) => (prev === 'idle' ? prev : 'paused'));
+    const handlePlay = () => {
+      setState('playing');
+      window.dispatchEvent(new CustomEvent('arte:video-play'));
+    };
+    const handlePause = () => {
+      setState((prev) => (prev === 'idle' ? prev : 'paused'));
+      window.dispatchEvent(new CustomEvent('arte:video-pause'));
+    };
     const handleEnded = () => {
       setState('idle');
       video.currentTime = 0;
+      window.dispatchEvent(new CustomEvent('arte:video-pause'));
     };
     video.addEventListener('play', handlePlay);
     video.addEventListener('pause', handlePause);
@@ -45,6 +52,7 @@ export const VideoCoverScene = ({ src, cover, title, description }: VideoSceneDa
   const play = () => {
     const video = videoRef.current;
     if (!video || state === 'playing') return;
+    video.volume = 1;
     void video.play().catch(() => undefined);
   };
 

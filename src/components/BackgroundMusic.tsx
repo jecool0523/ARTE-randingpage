@@ -2,11 +2,18 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, Music, Mic2 } from 'lucide-react';
 
-const DEFAULT_VOLUME = 0.8;
+const DEFAULT_VOLUME = 0.85;
 /** 보이스 메모 재생 중 배경음악 볼륨 (완전히 끄지 않고 잠시 낮춤) */
 const DUCK_VOLUME = 0.06;
 const MR_SOURCE = '/S_of_L_mr.mp3';
 const VOCAL_SOURCE = '/S_of_L.mp3';
+/**
+ * 두 트랙의 실측 통합 라우드니스가 MR -10.1 LUFS / VOCAL -14.3 LUFS 로 크게 달라
+ * 슬라이더 1.0에서 둘 다 약 -15.5 LUFS가 되도록 트랙별 게인을 보정한다.
+ * (기본 볼륨 0.85 적용 시 약 -16.9 LUFS → 영상(-15.5 LUFS)보다 약 1.4 LU 작게)
+ */
+const MR_GAIN = 0.54;
+const VOCAL_GAIN = 0.87;
 
 export const BackgroundMusic = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -19,12 +26,24 @@ export const BackgroundMusic = () => {
   const duckedRef = useRef(false);
   const volumeRef = useRef(volume);
   volumeRef.current = volume;
+  const isVocalRef = useRef(isVocal);
+  isVocalRef.current = isVocal;
+  const pausedForVideoRef = useRef(false);
 
-  const applyVolume = useCallback((value: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.volume = duckedRef.current ? Math.min(value, DUCK_VOLUME) : value;
+  const outputVolume = useCallback((value: number) => {
+    const gain = isVocalRef.current ? VOCAL_GAIN : MR_GAIN;
+    return Math.min(1, Math.max(0, value * gain));
   }, []);
+
+  const applyVolume = useCallback(
+    (value: number) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const next = outputVolume(value);
+      audio.volume = duckedRef.current ? Math.min(next, DUCK_VOLUME) : next;
+    },
+    [outputVolume],
+  );
 
   const safePlay = useCallback((reason: string) => {
     const audio = audioRef.current;
@@ -47,11 +66,11 @@ export const BackgroundMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
     audio.src = MR_SOURCE;
-    audio.volume = DEFAULT_VOLUME;
+    audio.volume = outputVolume(DEFAULT_VOLUME);
     audio.loop = true;
     audio.load();
     safePlay('autoplay-attempt');
-  }, [safePlay]);
+  }, [safePlay, outputVolume]);
 
   // 실제 audio 이벤트로 재생 상태 동기화 (성공/실패를 낙관적으로 가정하지 않음)
   useEffect(() => {
@@ -106,6 +125,7 @@ export const BackgroundMusic = () => {
     const wasPlaying = !audio.paused;
     const time = audio.currentTime;
     setIsVocal(nextVocal);
+    isVocalRef.current = nextVocal;
 
     const handleLoaded = () => {
       audio.removeEventListener('loadedmetadata', handleLoaded);
@@ -121,9 +141,10 @@ export const BackgroundMusic = () => {
     audio.addEventListener('loadedmetadata', handleLoaded);
     audio.src = nextVocal ? VOCAL_SOURCE : MR_SOURCE;
     audio.load();
-    audio.volume = duckedRef.current ? Math.min(volumeRef.current, DUCK_VOLUME) : volumeRef.current;
+    const nextOut = outputVolume(volumeRef.current);
+    audio.volume = duckedRef.current ? Math.min(nextOut, DUCK_VOLUME) : nextOut;
     if (wasPlaying) safePlay('track-switch');
-  }, [isVocal, safePlay]);
+  }, [isVocal, safePlay, outputVolume]);
 
   // '관람 시작하기' 이벤트 또는 첫 사용자 제스처에서 재생 시작
   useEffect(() => {
@@ -149,13 +170,13 @@ export const BackgroundMusic = () => {
       const audio = audioRef.current;
       if (!audio) return;
       duckedRef.current = true;
-      audio.volume = Math.min(volumeRef.current, DUCK_VOLUME);
+      audio.volume = Math.min(outputVolume(volumeRef.current), DUCK_VOLUME);
     };
     const onVoicePause = () => {
       const audio = audioRef.current;
       if (!audio) return;
       duckedRef.current = false;
-      audio.volume = volumeRef.current;
+      audio.volume = outputVolume(volumeRef.current);
     };
     window.addEventListener('arte:voice-play', onVoicePlay);
     window.addEventListener('arte:voice-pause', onVoicePause);
@@ -163,7 +184,33 @@ export const BackgroundMusic = () => {
       window.removeEventListener('arte:voice-play', onVoicePlay);
       window.removeEventListener('arte:voice-pause', onVoicePause);
     };
-  }, []);
+  }, [outputVolume]);
+
+  // 영상 재생 동안 배경음악을 일시정지하고, 영상이 멈추면 원래 재생 중이었을 때만 재개
+  useEffect(() => {
+    const onVideoPlay = () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      if (!audio.paused) {
+        pausedForVideoRef.current = true;
+        audio.pause();
+      }
+    };
+    const onVideoPause = () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      if (pausedForVideoRef.current) {
+        pausedForVideoRef.current = false;
+        safePlay('video-resume');
+      }
+    };
+    window.addEventListener('arte:video-play', onVideoPlay);
+    window.addEventListener('arte:video-pause', onVideoPause);
+    return () => {
+      window.removeEventListener('arte:video-play', onVideoPlay);
+      window.removeEventListener('arte:video-pause', onVideoPause);
+    };
+  }, [safePlay]);
 
   // 안내 버튼 자동 숨김 (재생이 시작되면 즉시 숨김)
   useEffect(() => {
